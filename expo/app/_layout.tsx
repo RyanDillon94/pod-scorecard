@@ -17,7 +17,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -70,6 +70,15 @@ export default function RootLayout() {
     document.documentElement.classList.toggle("dark", scheme === "dark");
   }, [scheme]);
 
+  const colors = palette[scheme];
+  const header = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerBackTitle: "Pods",
+    headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+    contentStyle: { backgroundColor: colors.background },
+  };
+
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
   if (!entranceReady) return null;
 
@@ -91,7 +100,10 @@ export default function RootLayout() {
                       headerShown: false,
                       ...platformStackOptions,
                     }}
-                  />
+                  >
+                    <Stack.Screen name="index" options={{ ...header, title: "Pods", headerLargeTitleEnabled: true }} />
+                    <Stack.Screen name="pod" options={{ ...header, title: "Pod" }} />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

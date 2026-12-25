@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Pod Scorecard",
+    "name": "Pod Notes",
     "slug": "p5ed4173cfb6d4b7eb2ab451d8cbbc87c",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p5ed4173cfb6d4b7eb2ab451d8cbbc87c",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
