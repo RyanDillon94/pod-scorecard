@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Pod Notes: Coffee Pod Log",
+        "subtitle": "Rate, review and rebuy favorit",
+        "description": "Remember which pods were worth buying again.\n\nPod Notes is a simple place to keep track of every pod you try. Give each one a name, score it out of 10, and jot down what you thought so you can find it later.\n\nWhen you are back at the shop, you will know exactly what to grab and what to skip.\n\nWhat you can do:\n\nRate every pod on a 10-point scale.\nMark whether you would buy it again.\nWrite notes about flavor, strength or anything else you want to remember.\nSee your top pod so far at a glance on the home screen.\nDelete pods you no longer want to keep.\n\nExample pods are included so you can see how everything looks before adding your own, and you can clear them with one tap.\n\nStop guessing in the aisle. Start your pod journal today.",
+        "keywords": [
+          "tasting",
+          "journal",
+          "diary",
+          "score",
+          "tracker",
+          "capsule",
+          "espresso",
+          "brew",
+          "favorites",
+          "rating"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Pod Notes: Coffee Pod Log",
+        "shortDescription": "Rate pods out of 10, write notes and remember what to buy again.",
+        "fullDescription": "Pod Notes helps you keep a personal record of the pods you try, so you never have to wonder whether one was any good.\n\nAdd a pod, give it a name, and score it out of 10. Write a few notes on flavor, strength or anything else worth remembering. Then mark whether you would buy it again. The decision is waiting for you the next time you shop.\n\nYour home screen highlights your top-rated pod so far, which makes it easy to spot your favorite at a glance. Browse the rest of your list to compare scores and revisit your notes whenever you like.\n\nKey features:\n\nA 10-point rating for every pod you taste.\nA simple buy again choice for quick decisions.\nFree-form notes for tasting impressions.\nA top pick shown right on the home screen.\nEasy deletion when an entry is no longer needed.\nSample entries to explore the layout, which can be cleared in one tap.\n\nWhether you are comparing espresso capsules, trying new roasts, or building a list of favorites, this tracker keeps your tasting history organized and easy to search by name. It is a lightweight coffee journal that stays out of your way.\n\nDownload it, add your first pod, and build a log you can trust."
+      }
+    }
+  }
+}
