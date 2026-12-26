@@ -2,16 +2,27 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useMemo, useState } from "react";
-import { FlatList, Pressable, View } from "react-native";
+import { FlatList, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
+import { Chip } from "@/components/ui/Chip";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Text } from "@/components/ui/Text";
 import { useToast, useToastClearance } from "@/components/ui/Toast";
 import { readable } from "@/lib/layout";
 import { clearExamples, currentPods, restorePods, usePods } from "@/lib/pod-store";
-import { formatScore, overallScore, rankPods, verdictLabels, type Pod, type Verdict } from "@/lib/pods";
+import {
+  categories,
+  categoryLabel,
+  formatScore,
+  overallScore,
+  rankInCategory,
+  verdictLabels,
+  type CategoryKey,
+  type Pod,
+  type Verdict,
+} from "@/lib/pods";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
@@ -24,6 +35,11 @@ const filters: { label: string; value: Filter }[] = [
   { label: "Skip", value: "no" },
 ];
 
+const drinks: { label: string; value: CategoryKey | "all" }[] = [
+  { label: "All drinks", value: "all" },
+  ...categories.map((d) => ({ label: d.label, value: d.key })),
+];
+
 const ACTION_HEIGHT = 74;
 
 export default function PodsScreen() {
@@ -32,9 +48,11 @@ export default function PodsScreen() {
   const toast = useToast();
   const pods = usePods();
   const [filter, setFilter] = useState<Filter>("all");
+  const [drink, setDrink] = useState<CategoryKey | "all">("all");
   useToastClearance(ACTION_HEIGHT);
 
-  const ranked = useMemo(() => rankPods(pods), [pods]);
+  // Picking a drink ranks its pods against each other only.
+  const ranked = useMemo(() => rankInCategory(pods, drink), [pods, drink]);
   const rankOf = useMemo(() => new Map(ranked.map((p, i) => [p.id, i + 1])), [ranked]);
   const shown = filter === "all" ? ranked : ranked.filter((p) => p.verdict === filter);
   const top = ranked[0];
@@ -66,12 +84,24 @@ export default function PodsScreen() {
               <Text style={{ color: c.heroMuted, fontSize: 22, fontWeight: "600", marginLeft: 6 }}>/10</Text>
             </View>
             <Text style={{ color: c.heroForeground, fontSize: 28, lineHeight: 34, fontWeight: "700", letterSpacing: -0.4 }}>{top.name}</Text>
-            <Text style={{ color: c.heroMuted, fontSize: 15, marginTop: 4 }}>Your top pod so far</Text>
+            <Text style={{ color: c.heroMuted, fontSize: 15, marginTop: 4 }}>
+              {drink === "all" ? "Your top pod so far" : `Your top ${categoryLabel(drink)} pod so far`}
+            </Text>
           </View>
         </Pressable>
       ) : null}
       {pods.length > 0 ? (
         <View style={readable} className="px-margin pt-group">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ gap: 8 }}
+            className="mb-item"
+          >
+            {drinks.map((d) => (
+              <Chip key={d.value} label={d.label} selected={drink === d.value} onPress={() => setDrink(d.value)} />
+            ))}
+          </ScrollView>
           <SegmentedControl options={filters} value={filter} onChange={setFilter} />
           {hasExamples ? (
             <View className="mt-item flex-row items-center justify-between">
@@ -95,10 +125,20 @@ export default function PodsScreen() {
   const empty = (
     <View style={readable} className="items-center px-margin pt-hero">
       <Text className="text-center text-[22px] font-bold">
-        {pods.length === 0 ? "No pods scored yet" : `No pods marked ${verdictLabels[filter as Verdict]}`}
+        {pods.length === 0
+          ? "No pods scored yet"
+          : filter === "all"
+            ? `No ${categoryLabel(drink as CategoryKey)} pods yet`
+            : drink === "all"
+              ? `No pods marked ${verdictLabels[filter]}`
+              : `No ${categoryLabel(drink)} pods marked ${verdictLabels[filter]}`}
       </Text>
       <Text className="mt-stack text-center text-[15px] text-muted-foreground">
-        {pods.length === 0 ? "Add the pod you just tried and see how it stacks up." : "Pods you give this answer will show here."}
+        {pods.length === 0
+          ? "Add the pod you just tried and see how it stacks up."
+          : filter === "all"
+            ? "Pods you tag with this drink will show here."
+            : "Pods you give this answer will show here."}
       </Text>
     </View>
   );
@@ -128,6 +168,7 @@ export default function PodsScreen() {
                     className={item.verdict === "again" ? "text-[15px] font-medium text-primary" : "text-[15px] text-muted-foreground"}
                   >
                     {verdictLabels[item.verdict]}
+                    {item.category ? <Text className="text-[15px] font-normal text-muted-foreground"> · {categoryLabel(item.category)}</Text> : null}
                   </Text>
                 </View>
                 <Text className="ml-item text-[22px] font-bold" style={{ fontVariant: ["tabular-nums"] }}>

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { emptyScores, overallScore, rankPods, suggestVerdict, type Pod } from "./pods";
+import { emptyScores, overallScore, rankInCategory, rankPods, suggestVerdict, type Pod } from "./pods";
 
 const pod = (id: string, punch: number, flavour: number, createdAt = 0): Pod => ({
   id,
@@ -27,4 +27,15 @@ test("the buy-again suggestion follows the score", () => {
 test("pods stack up best first, unscored last", () => {
   const ranked = rankPods([pod("low", 3, 4), pod("unscored", 0, 0), pod("high", 9, 9)]);
   expect(ranked.map((p) => p.id)).toEqual(["high", "low", "unscored"]);
+});
+
+test("picking a drink ranks only that drink's pods against each other", () => {
+  const pods: Pod[] = [
+    { ...pod("espresso-low", 5, 5), category: "espresso" },
+    { ...pod("white-best", 9, 9), category: "white" },
+    { ...pod("espresso-high", 8, 8), category: "espresso" },
+    pod("untagged", 10, 10),
+  ];
+  expect(rankInCategory(pods, "espresso").map((p) => p.id)).toEqual(["espresso-high", "espresso-low"]);
+  expect(rankInCategory(pods, "all").map((p) => p.id)).toEqual(["untagged", "white-best", "espresso-high", "espresso-low"]);
 });

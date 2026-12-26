@@ -11,12 +11,28 @@ export const criteria = [
 
 export type CriterionKey = (typeof criteria)[number]["key"];
 
+/** How the pod was drunk. "White" is Ryan's name for with milk. */
+export const categories = [
+  { key: "espresso", label: "Espresso" },
+  { key: "long-black", label: "Long black" },
+  { key: "white", label: "White" },
+  { key: "iced", label: "Iced" },
+] as const;
+
+export type CategoryKey = (typeof categories)[number]["key"];
+
+export function categoryLabel(key: CategoryKey | undefined): string | null {
+  return categories.find((c) => c.key === key)?.label ?? null;
+}
+
 /** Each score is 1–10; 0 means not scored yet. */
 export type Scores = Record<CriterionKey, number>;
 
 export type Pod = {
   id: string;
   name: string;
+  /** Unset on pods saved before categories existed, or when the person picks none. */
+  category?: CategoryKey;
   scores: Scores;
   notes: string;
   verdict: Verdict;
@@ -51,6 +67,11 @@ export function rankPods(pods: readonly Pod[]): Pod[] {
     const sb = overallScore(b.scores) ?? -1;
     return sb - sa || b.createdAt - a.createdAt;
   });
+}
+
+/** Pods of one drink category ranked against each other only; "all" ranks every pod together. */
+export function rankInCategory(pods: readonly Pod[], category: CategoryKey | "all"): Pod[] {
+  return rankPods(category === "all" ? pods : pods.filter((p) => p.category === category));
 }
 
 export function formatScore(overall: number | null): string {

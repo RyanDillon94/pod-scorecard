@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "rea
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
+import { Chip } from "@/components/ui/Chip";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Input } from "@/components/ui/Input";
 import { RatingInput, ratingGlyphs } from "@/components/ui/RatingInput";
@@ -13,13 +14,16 @@ import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { currentPods, deletePod, newPodId, restorePods, savePod, usePods } from "@/lib/pod-store";
 import {
+  categories,
+  categoryLabel,
   criteria,
   emptyScores,
   formatScore,
   overallScore,
-  rankPods,
+  rankInCategory,
   suggestVerdict,
   verdictLabels,
+  type CategoryKey,
   type Scores,
   type Verdict,
 } from "@/lib/pods";
@@ -39,6 +43,7 @@ export default function PodScreen() {
   const existing = usePods().find((p) => p.id === id);
 
   const [name, setName] = useState(existing?.name ?? "");
+  const [category, setCategory] = useState<CategoryKey | undefined>(existing?.category);
   const [scores, setScores] = useState<Scores>(existing?.scores ?? emptyScores);
   const [notes, setNotes] = useState(existing?.notes ?? "");
   // Until the person answers "buy again?" themselves, the answer follows the score.
@@ -57,6 +62,7 @@ export default function PodScreen() {
     const pod = {
       id: existing?.id ?? newPodId(),
       name: clean,
+      category,
       scores,
       notes: notes.trim(),
       verdict,
@@ -64,9 +70,11 @@ export default function PodScreen() {
     };
     savePod(pod);
     success();
-    const ranked = rankPods(currentPods());
+    // A pod with a drink is placed among the pods of that drink.
+    const ranked = rankInCategory(currentPods(), category ?? "all");
     const place = ranked.findIndex((p) => p.id === pod.id) + 1;
-    toast.show({ message: overall === null ? `${clean} saved` : `${clean} ranks ${place} of ${ranked.length}` });
+    const among = category ? `${ranked.length} ${categoryLabel(category)} ${ranked.length === 1 ? "pod" : "pods"}` : `${ranked.length}`;
+    toast.show({ message: overall === null ? `${clean} saved` : `${clean} ranks ${place} of ${among}` });
     router.back();
   };
 
@@ -101,6 +109,18 @@ export default function PodScreen() {
             className="text-[17px]"
           />
           {nameMissing ? <Text className="mt-stack text-[13px] text-destructive">Give the pod a name so you can find it later.</Text> : null}
+
+          <Text className="mt-group text-[17px] font-semibold">Drink</Text>
+          <View className="mt-item flex-row flex-wrap gap-2">
+            {categories.map((d) => (
+              <Chip
+                key={d.key}
+                label={d.label}
+                selected={category === d.key}
+                onPress={() => setCategory(category === d.key ? undefined : d.key)}
+              />
+            ))}
+          </View>
 
           <View className="mt-group flex-row items-baseline">
             <Text style={{ fontSize: 56, lineHeight: 66, fontWeight: "800", letterSpacing: -2, color: c.primary, fontVariant: ["tabular-nums"] }}>
