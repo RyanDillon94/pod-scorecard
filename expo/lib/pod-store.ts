@@ -25,7 +25,7 @@ function examples(): Pod[] {
     example("ex-2", "Colombia Single Origin", "long-black", { punch: 6, flavour: 9, smooth: 8, aftertaste: 7 }, "Fruity and bright. Good black.", 5),
     example("ex-3", "Morning Ristretto", "espresso", { punch: 8, flavour: 6, smooth: 5, aftertaste: 6 }, "Strong but a little bitter at the end.", 9),
     example("ex-4", "Hazelnut Lungo", "white", { punch: 4, flavour: 6, smooth: 7, aftertaste: 5 }, "Sweet smell, thin in a big mug.", 12),
-    example("ex-5", "Decaf Espresso", "iced", { punch: 3, flavour: 4, smooth: 6, aftertaste: 3 }, "Flat. Not worth the drawer space.", 16),
+    example("ex-5", "Decaf Espresso", "decaf", { punch: 3, flavour: 4, smooth: 6, aftertaste: 3 }, "Flat. Not worth the drawer space.", 16),
   ];
 }
 

@@ -17,6 +17,7 @@ export const categories = [
   { key: "long-black", label: "Long black" },
   { key: "white", label: "White" },
   { key: "iced", label: "Iced" },
+  { key: "decaf", label: "Decaf" },
 ] as const;
 
 export type CategoryKey = (typeof categories)[number]["key"];
