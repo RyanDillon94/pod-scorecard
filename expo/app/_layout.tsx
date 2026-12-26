@@ -103,6 +103,7 @@ export default function RootLayout() {
                   >
                     <Stack.Screen name="index" options={{ ...header, title: "Pods", headerLargeTitleEnabled: true }} />
                     <Stack.Screen name="pod" options={{ ...header, title: "Pod" }} />
+                    <Stack.Screen name="backup" options={{ ...header, title: "Backup" }} />
                   </Stack>
                 </ExpandHost>
                 <ToastHost />

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { SegmentedControl } from "@/components/native";
+import { HeaderActions, SegmentedControl } from "@/components/native";
 import { Chip } from "@/components/ui/Chip";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Text } from "@/components/ui/Text";
@@ -145,6 +145,7 @@ export default function PodsScreen() {
 
   return (
     <View className="flex-1 bg-background">
+      <HeaderActions actions={[{ icon: "square.and.arrow.up", label: "Backup", onPress: () => router.push("/backup") }]} />
       <FlatList
         data={shown}
         keyExtractor={(p) => p.id}
